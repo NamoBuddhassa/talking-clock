@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talking Clock</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1a1a2e">
+<style>
+body{margin:0;font-family:sans-serif;background:#1a1a2e;color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh}
+#lion{font-size:130px;cursor:pointer}
+#time{font-size:64px;font-weight:bold}
+#date{font-size:20px;opacity:.8}
+button{margin-top:25px;font-size:22px;padding:15px 35px;border:none;border-radius:30px;background:#f5a623;color:#000;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="lion">🦁</div>
+<div id="time">--:--:--</div>
+<div id="date"></div>
+<button onclick="speak()">🔊 වෙලාව කියන්න</button>
+<script>
+function tick(){
+  const n=new Date();
+  document.getElementById('time').textContent=n.toLocaleTimeString('en-GB');
+  document.getElementById('date').textContent=n.toLocaleDateString('si-LK',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+setInterval(tick,1000);tick();
+function speak(){
+  const n=new Date();
+  let h=n.getHours(),m=n.getMinutes();
+  const ap=h<12?'උදේ':'හවස';
+  let h12=h%12; if(h12===0)h12=12;
+  const text=ap+' වෙලාව '+h12+'යි '+m+'යි';
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='si-LK';u.rate=0.9;
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+document.getElementById('lion').onclick=speak;
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script>
+</body>
+</html>
